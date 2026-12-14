@@ -2,15 +2,18 @@ public class Route {
 
     private String startAddress;
     private String destAddress;
+    private int distanceInKm;
     private double tripPrice;
 
     public Route() {
     }
 
-    public Route(String startAddress, String destAddress,double tripPrice) {
+    public Route(String startAddress, String destAddress,int distanceInKm) {
         this.startAddress = startAddress;
         this.destAddress = destAddress;
-        this.tripPrice = tripPrice;
+        this.distanceInKm =  distanceInKm;
+        //this.tripPrice = ;
+        setTripPrice();
     }
 
 
@@ -30,15 +33,28 @@ public class Route {
         this.destAddress = destAddress;
     }
 
+    public int getDistanceInKm() {
+        return distanceInKm;
+    }
+
+    public void setDistanceInKm(int distanceInKm) {
+        this.distanceInKm = distanceInKm;
+    }
+
     public double getTripPrice() {
         return tripPrice;
     }
 
-    public void setTripPrice(double tripPrice) {
-        if (tripPrice < 0){
-            System.out.println("Trip Price Can't be Negative! ");
-        }else{
-            this.tripPrice = tripPrice;
-        }
+    public void setTripPrice() {
+
+        this.tripPrice = getDistanceInKm() * 4.0;
+
+//        if (tripPrice < 0){
+//            System.out.println("Trip Price Can't be Negative! ");
+//        }else{
+//            this.tripPrice = tripPrice;
+//        }
     }
+
+
 }
